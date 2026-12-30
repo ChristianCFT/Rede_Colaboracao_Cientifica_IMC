@@ -12,11 +12,11 @@ import { drawNodes, nodeRadius } from './nodes';
 export const cv = $<HTMLCanvasElement>('cv');
 const ctx = cv.getContext('2d')!;
 
-// Cores do tema lidas das variáveis CSS (atualizadas quando o esquema de cores do sistema muda).
-let theme: Theme = { tx: '#e6e8ee', bg: '#121212' };
+// Cores lidas das variáveis CSS do tema claro.
+let theme: Theme = { tx: '#1d2330', bg: '#ffffff' };
 function readTheme(): void {
   const cs = getComputedStyle(document.documentElement);
-  theme = { tx: cs.getPropertyValue('--lab').trim() || '#fff', bg: cs.getPropertyValue('--cv').trim() || '#121212' };
+  theme = { tx: cs.getPropertyValue('--lab').trim() || '#1d2330', bg: cs.getPropertyValue('--cv').trim() || '#ffffff' };
 }
 
 function draw(): void {
@@ -55,7 +55,6 @@ export function exportPNG(name = 'grafo_IMC.png'): void {
 
 export function initRender(): void {
   readTheme();
-  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => { readTheme(); requestDraw(); });
   on('filters', requestDraw); on('selection', requestDraw); on('view', requestDraw); on('peso', requestDraw);
   window.addEventListener('resize', resize);
 }

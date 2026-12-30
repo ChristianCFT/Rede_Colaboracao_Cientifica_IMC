@@ -18,6 +18,19 @@ function kMin(): number {
 const clampK = (k: number): number => Math.max(kMin(), Math.min(K_MAX, k));
 const reduced = (): boolean => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
+/** Margens fixas do enquadramento no computador: HUD no topo, controles embaixo. */
+const MARGEM_PC = { topo: 86, base: 40, lado: 70 };
+/** Distância mínima (px) da borda da área livre para um ponto contar como visível. */
+const FOLGA_VISIVEL_Y = 16, FOLGA_VISIVEL_X = 24;
+
+/** Faixas da tela cobertas por elementos flutuantes (barra do topo e painel inferior, no celular). */
+export type Margens = { topo: number; base: number; lado: number };
+/** Em null (computador), o enquadramento usa MARGEM_PC e o centro da tela. */
+let margens: Margens | null = null;
+export function definirMargens(m: Margens | null): void { margens = m; }
+/** Centro vertical da área livre da tela (descontando a barra do topo e o painel inferior). */
+const centroLivreY = (): number => (margens ? (margens.topo + camera.H - margens.base) / 2 : camera.H / 2);
+
 export const sx = (x: number): number => x * camera.k + camera.tx;
 export const sy = (y: number): number => y * camera.k + camera.ty;
 
@@ -66,8 +79,9 @@ export function fitView(ms = 380, useAnchors = false): void {
     x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); n++;
   });
   if (!n) return;
-  // Margem para o HUD (topo) e para os controles (canto inferior direito).
-  const padX = 70, padTop = 86, padBot = 40;
+  // Margem para o HUD (topo) e para os controles (embaixo); no celular, para a barra e o painel.
+  const m = margens ?? MARGEM_PC;
+  const padX = m.lado, padTop = m.topo, padBot = m.base;
   const w = Math.max(x1 - x0, 1), h = Math.max(y1 - y0, 1);
   let k = Math.min((camera.W - 2 * padX) / w, (camera.H - padTop - padBot) / h);
   if (n === 1) k = Math.max(camera.k, 1);
@@ -76,8 +90,30 @@ export function fitView(ms = 380, useAnchors = false): void {
   animateTo(k, cx, cy, ms);
 }
 
+/** Leva o ponto do mundo (x, y) ao centro da área livre da tela, mantendo o zoom atual. */
+function centralizarPonto(x: number, y: number): void {
+  animateTo(camera.k, x, y + (camera.H / 2 - centroLivreY()) / camera.k, 380);
+}
+
 /** Centraliza um nó mantendo o zoom atual. */
 export function centerOn(i: number): void {
   const n = N[i];
-  if (n) animateTo(camera.k, n.x, n.y, 380);
+  if (n) centralizarPonto(n.x, n.y);
+}
+
+/** O ponto do mundo aparece na área livre (fora da barra do topo e do painel inferior)? */
+function pontoVisivel(p: { x: number; y: number }, m: Margens): boolean {
+  const x = sx(p.x), y = sy(p.y);
+  return y >= m.topo + FOLGA_VISIVEL_Y && y <= camera.H - m.base - FOLGA_VISIVEL_Y
+    && x >= FOLGA_VISIVEL_X && x <= camera.W - FOLGA_VISIVEL_X;
+}
+
+/** No celular: se algum dos pontos (um nó, ou as duas pontas de uma aresta) estiver escondido
+ *  atrás da barra ou do painel, centraliza o meio deles na área livre. */
+export function garantirVisivel(pontos: { x: number; y: number }[]): void {
+  const m = margens;
+  if (!m || !pontos.length || pontos.every((p) => pontoVisivel(p, m))) return;
+  const meioX = pontos.reduce((s, p) => s + p.x, 0) / pontos.length;
+  const meioY = pontos.reduce((s, p) => s + p.y, 0) / pontos.length;
+  centralizarPonto(meioX, meioY);
 }

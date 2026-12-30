@@ -55,8 +55,9 @@ input:focus-visible {
 /* Sliders: mesma aparência para o simples e o duplo (reproduz o controle nativo azul).
    A trilha (.trk) e o preenchimento (.fill) são elementos próprios; o input fica transparente por cima. */
 .sl {
+  --thumb: 16px;
   position: relative;
-  height: 16px;
+  height: var(--thumb);
   margin: 6px 0 2px;
 }
 
@@ -64,7 +65,7 @@ input:focus-visible {
   position: absolute;
   left: 0;
   right: 0;
-  top: 4px;
+  top: calc((var(--thumb) - 8px) / 2);
   height: 8px;
   border-radius: 4px;
   background: #efefef;
@@ -73,7 +74,7 @@ input:focus-visible {
 
 .sl .fill {
   position: absolute;
-  top: 4px;
+  top: calc((var(--thumb) - 8px) / 2);
   height: 8px;
   border-radius: 4px;
   background: var(--ac);
@@ -84,7 +85,7 @@ input:focus-visible {
   left: 0;
   top: 0;
   width: 100%;
-  height: 16px;
+  height: var(--thumb);
   margin: 0;
   background: transparent;
   -webkit-appearance: none;
@@ -96,13 +97,13 @@ input:focus-visible {
 }
 
 .sl input::-webkit-slider-runnable-track {
-  height: 16px;
+  height: var(--thumb);
   background: transparent;
   border: 0;
 }
 
 .sl input::-moz-range-track {
-  height: 16px;
+  height: var(--thumb);
   background: transparent;
   border: 0;
 }
@@ -110,8 +111,8 @@ input:focus-visible {
 .sl input::-webkit-slider-thumb {
   -webkit-appearance: none;
   pointer-events: auto;
-  width: 16px;
-  height: 16px;
+  width: var(--thumb);
+  height: var(--thumb);
   border: 0;
   border-radius: 50%;
   background: var(--ac);
@@ -120,8 +121,8 @@ input:focus-visible {
 
 .sl input::-moz-range-thumb {
   pointer-events: auto;
-  width: 16px;
-  height: 16px;
+  width: var(--thumb);
+  height: var(--thumb);
   border: 0;
   border-radius: 50%;
   background: var(--ac);

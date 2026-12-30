@@ -36,6 +36,11 @@
   color: var(--mu);
 }
 
+/* Rótulo curto usado no celular. */
+.kl-s {
+  display: none;
+}
+
 /* Valor do indicador */
 .kv {
   font-size: 13px;

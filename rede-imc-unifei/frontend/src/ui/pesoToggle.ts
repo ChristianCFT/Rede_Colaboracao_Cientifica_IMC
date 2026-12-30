@@ -19,7 +19,7 @@ export function initPesoToggle(): void {
   const el = $('peso');
   el.innerHTML =
     `<button type="button" role="switch" class="chave" title="Ligar ou desligar o peso da colaboração (tecla P)">${TOMADA}` +
-    '<span>Peso da colaboração</span><span class="trilho"><span class="pino"></span></span></button>' +
+    '<span class="pl-l">Peso da colaboração</span><span class="pl-s">Peso</span><span class="trilho"><span class="pino"></span></span></button>' +
     '<div class="legenda"><div class="mu">Espessura e intensidade da aresta = peso (0 a 1)</div>' +
     `<div class="amostras">${amostra(quantil(0.5), 'metade das relações')}${amostra(quantil(0.9), '10% mais fortes')}${amostra(WMAX, 'maior da rede')}</div></div>`;
   const chave = el.querySelector<HTMLButtonElement>('.chave')!;

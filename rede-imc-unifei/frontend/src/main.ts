@@ -15,6 +15,7 @@ import { initRender, resize } from './graph/render/scene';
 import { initCameraControls } from './ui/cameraControls';
 import { initDetails } from './ui/details';
 import { initHUD } from './ui/hud';
+import { iniciarCelular } from './ui/celular';
 import { initPesoToggle } from './ui/pesoToggle';
 import { initSidebar } from './ui/sidebar';
 
@@ -43,6 +44,7 @@ async function start(): Promise<void> {
   initPesoToggle();
   initDetails();
   initMouse();
+  iniciarCelular();
   boot.remove();
   resize();
   fitView(0);

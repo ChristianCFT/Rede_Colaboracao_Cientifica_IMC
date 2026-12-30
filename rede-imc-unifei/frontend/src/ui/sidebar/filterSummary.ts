@@ -3,7 +3,7 @@ import { $, fmt } from '../../core/dom';
 import { MAIN_EDGES, MAIN_NODES } from '../../core/model';
 import { filters, fullYearRange, on, resetFilters } from '../../core/state';
 
-function active(): string[] {
+export function active(): string[] {
   const out: string[] = [];
   const count = (r: Record<string, boolean> | boolean[]): [number, number] => {
     const v = Object.values(r);
@@ -22,7 +22,10 @@ export function initFilterSummary(): void {
   const el = $('stats');
   const paint = (): void => {
     const a = active();
-    if (!a.length) { el.textContent = `${fmt(MAIN_NODES)} pesquisadores · ${fmt(MAIN_EDGES)} Arestas`; return; }
+    if (!a.length) {
+      el.textContent = `${fmt(MAIN_NODES)} ${MAIN_NODES === 1 ? 'pesquisador' : 'pesquisadores'} · ${fmt(MAIN_EDGES)} ${MAIN_EDGES === 1 ? 'aresta' : 'arestas'}`;
+      return;
+    }
     el.innerHTML = `Filtros: ${a.join(' · ')} · <button type="button" class="lnk" id="clr">Limpar</button>`;
     $('clr').addEventListener('click', () => resetFilters());
   };

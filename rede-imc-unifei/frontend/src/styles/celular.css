@@ -1,0 +1,471 @@
+/* Celular e telas estreitas: o grafo ocupa a tela inteira; os filtros viram uma gaveta à esquerda e os
+   detalhes viram um painel que sobe de baixo. Fica por último para sobrescrever o layout do desktop.
+   A regra de tela (largura até 860 px, ou celular deitado) mora só aqui: o código em src/ui/celular/
+   apenas pergunta se a barra do topo (.mbar) está visível. A altura do painel em meia tela também
+   vem daqui (--painel-metade, fração da altura da tela). */
+
+/* ---- Desktop: os elementos do celular não aparecem e o embrulho do painel some do layout ---- */
+.m-only {
+  display: none;
+}
+
+.sheet {
+  display: contents;
+}
+
+/* Alças de toque maiores em qualquer tela de toque (tablet incluído) */
+@media (pointer: coarse) {
+  .sl {
+    --thumb: 24px;
+  }
+
+  input[type=checkbox],
+  input[type=radio] {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 860px), (max-height: 520px) and (pointer: coarse) {
+  :root {
+    --painel-metade: .46;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    display: block;
+    position: fixed;
+    inset: 0;
+    font-size: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* O grafo ocupa a tela toda */
+  main {
+    position: fixed;
+    inset: 0;
+  }
+
+  /* No toque não há "passar o mouse" */
+  #tip {
+    display: none !important;
+  }
+
+  /* ---- Barra flutuante do topo ---- */
+  .mbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    align-items: center;
+    gap: 6px;
+    padding: calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 8px) 0 calc(env(safe-area-inset-left) + 8px);
+    pointer-events: none;
+  }
+
+  .mfill {
+    flex: 1;
+  }
+
+  .mbtn {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--tx);
+  }
+
+  .mbtn.ico {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .mbtn svg,
+  .xbtn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  .mbtn[aria-expanded="true"] {
+    color: var(--ac);
+  }
+
+  /* Quantidade de filtros ativos */
+  .mbadge {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--ac);
+    color: #fff;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mbadge[hidden] {
+    display: none;
+  }
+
+  /* ---- HUD: logo abaixo da barra, uma coluna por indicador, todas da mesma largura ---- */
+  .hud {
+    top: calc(env(safe-area-inset-top) + 56px);
+    width: calc(100% - 16px);
+    max-width: 560px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 6px 0;
+    white-space: normal;
+  }
+
+  .kpi {
+    padding: 0 8px;
+    min-width: 0;
+  }
+
+  .kl-l,
+  .peso-ctl .pl-l {
+    display: none;
+  }
+
+  .kl-s,
+  .peso-ctl .pl-s {
+    display: inline;
+  }
+
+  .kl {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kv {
+    font-size: 12px;
+    white-space: nowrap;
+    flex-wrap: wrap;
+    column-gap: 4px;
+    row-gap: 0;
+  }
+
+  /* ---- Gaveta de filtros (a barra lateral esquerda) ---- */
+  #filtros {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    width: min(88vw, 380px);
+    padding: 0 16px 0 calc(env(safe-area-inset-left) + 16px);
+    border-right: 1px solid var(--bd);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, .18);
+    transform: translateX(-104%);
+    transition: transform .25s ease, visibility 0s linear .25s;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    visibility: hidden;
+  }
+
+  body.drawer-open #filtros {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .drawer-h {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -16px 10px;
+    padding: calc(env(safe-area-inset-top) + 10px) 8px 8px 16px;
+    background: var(--pn);
+    border-bottom: 1px solid var(--bd);
+    font-size: 16px;
+  }
+
+  .drawer-f {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin: 16px -16px 0;
+    padding: 10px 16px calc(env(safe-area-inset-bottom) + 12px);
+    background: var(--pn);
+    border-top: 1px solid var(--bd);
+  }
+
+  .okbtn {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--ac);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .xbtn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--mu);
+  }
+
+  /* Fundo escurecido atrás da gaveta */
+  .mback {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(0, 0, 0, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+
+  body.drawer-open .mback {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Campos e linhas com alvo de toque confortável; 16px no campo evita o zoom automático do iPhone */
+  input[type=text] {
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  label.r {
+    min-height: 36px;
+    margin: 0;
+  }
+
+  .acc-h {
+    min-height: 40px;
+    margin: 6px 0 2px;
+  }
+
+  .acc-t {
+    min-height: 40px;
+    margin-left: 12px;
+  }
+
+  .acc-t::before {
+    left: -12px;
+  }
+
+  .res div,
+  .li div {
+    padding: 10px 8px;
+  }
+
+  #stats .lnk {
+    padding: 6px 0;
+  }
+
+  /* ---- Painel inferior (detalhes) ---- */
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    height: calc(var(--painel-metade) * 100vh);
+    height: calc(var(--painel-metade) * 100dvh);
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--pn);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -6px 30px rgba(0, 0, 0, .2);
+    transform: translateY(105%);
+    transition: transform .25s ease, height .25s ease, visibility 0s linear .25s;
+    visibility: hidden;
+  }
+
+  body.sheet-open .sheet {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .sheet.dragging {
+    transition: none;
+  }
+
+  .sheet-h {
+    display: flex;
+    position: relative;
+    flex: none;
+    justify-content: center;
+    height: 30px;
+    touch-action: none;
+  }
+
+  .sheet-grab {
+    width: 100%;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+  }
+
+  /* "Pegador" visível no topo do painel */
+  .sheet-grab::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 5px;
+    margin: 0 auto;
+    border-radius: 3px;
+    background: var(--bd);
+  }
+
+  .sheet-h .xbtn {
+    position: absolute;
+    right: 6px;
+    top: 2px;
+    width: 34px;
+    height: 34px;
+  }
+
+  #side {
+    flex: 1;
+    min-height: 0;
+    width: auto;
+    padding: 0 16px calc(env(safe-area-inset-bottom) + 16px);
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #side > h1:first-child {
+    padding-right: 34px;
+  }
+
+  /* ---- Controles flutuantes: sobem junto com o painel inferior ---- */
+  .cam,
+  .peso-ctl {
+    bottom: calc(var(--sheet-h, 0px) + env(safe-area-inset-bottom) + 12px);
+    transition: bottom .25s ease;
+  }
+
+  .cam {
+    right: calc(env(safe-area-inset-right) + 10px);
+  }
+
+  .cam button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cam svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .peso-ctl {
+    left: calc(env(safe-area-inset-left) + 10px);
+    max-width: calc(100% - 76px);
+  }
+
+  .peso-ctl .chave {
+    min-height: 36px;
+  }
+
+  /* Com o painel aberto a área do grafo é pequena: some o HUD e os botões da câmera (a pinça continua) */
+  .hud,
+  .cam {
+    transition: opacity .2s, bottom .25s ease;
+  }
+
+  body.sheet-open .hud,
+  body.sheet-open .cam,
+  body.sheet-full .peso-ctl {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Telas bem estreitas: os 3 indicadores continuam numa linha, com rótulo menor, e o botão "Resumo" só com ícone */
+@media (max-width: 420px) {
+  .kpi {
+    gap: 0;
+  }
+
+  .kl {
+    font-size: 9px;
+  }
+
+  #mResumo span {
+    display: none;
+  }
+
+  #mResumo {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* Celular deitado: pouca altura, então o painel sobe mais e o HUD fica numa linha só, na altura da barra,
+   entre o botão Filtros (≈130 px à esquerda) e os botões de busca e Resumo (≈170 px à direita).
+   O notch do iPhone deitado empurra os botões para dentro: as áreas seguras entram na conta. */
+@media (max-height: 520px) and (pointer: coarse) {
+  :root {
+    --painel-metade: .7;
+  }
+
+  .hud {
+    top: calc(env(safe-area-inset-top) + 8px);
+    left: calc(env(safe-area-inset-left) + 130px);
+    right: calc(env(safe-area-inset-right) + 170px);
+    width: auto;
+    margin: 0;
+  }
+
+  .kv {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #filtros,
+  .sheet,
+  .mback,
+  .cam,
+  .peso-ctl {
+    transition: none;
+  }
+}

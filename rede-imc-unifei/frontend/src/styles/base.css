@@ -1,13 +1,15 @@
 /* Base: variáveis do tema, reset, tipografia e utilitários globais.
-   Tema claro por padrão e escuro via prefers-color-scheme.
-   --cv = fundo do canvas, --pn = barras laterais, --pn2 = superfícies elevadas (inputs, trilhas, hover),
+   Tema claro com fundo branco, independentemente do tema do sistema.
+   --cv = fundo do canvas, --pn = barras laterais, --pn2 = campos de texto, --trk = trilhas das barras,
    --d0..--d4 = cores das 5 dimensões de colaboração. */
 
 :root {
-  --bg: #fafafa;
-  --cv: #fafafa;
-  --pn: #fff;
-  --pn2: #f2f4f7;
+  color-scheme: light;
+  --bg: #ffffff;
+  --cv: #ffffff;
+  --pn: #ffffff;
+  --pn2: #ffffff;
+  --trk: #eceef2;
   --tx: #1d2330;
   --lab: #1d2330;
   --mu: #667085;
@@ -15,7 +17,7 @@
   --ac: #0075ff;
   --ac-h: #005cc8;
   --lk: #0b63ce;
-  --glass: rgba(255, 255, 255, .85);
+  --glass: rgba(255, 255, 255, .92);
   --glass-bd: rgba(0, 0, 0, .08);
   --hov: rgba(0, 0, 0, .05);
   --d0: #2a78d6;
@@ -23,28 +25,6 @@
   --d2: #1baf7a;
   --d3: #eda100;
   --d4: #e87ba4;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212;
-    --cv: #121212;
-    --pn: #1e1e1e;
-    --pn2: #22252a;
-    --tx: #e6e8ee;
-    --lab: #f5f6f8;
-    --mu: #9aa3b2;
-    --bd: #2a2f3a;
-    --lk: #6aa8ff;
-    --glass: rgba(30, 30, 30, .85);
-    --glass-bd: rgba(255, 255, 255, .08);
-    --hov: rgba(255, 255, 255, .06);
-    --d0: #3987e5;
-    --d1: #d95926;
-    --d2: #199e70;
-    --d3: #c98500;
-    --d4: #d55181;
-  }
 }
 
 * {

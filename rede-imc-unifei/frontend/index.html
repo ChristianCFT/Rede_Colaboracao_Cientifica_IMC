@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Visualização interativa da rede de colaboração científica do IMC/UNIFEI.">
 <title>Rede de colaboração IMC/UNIFEI</title>
 <link rel="stylesheet" href="/src/styles/base.css">
 <link rel="stylesheet" href="/src/styles/layout.css">
@@ -12,9 +14,28 @@
 <link rel="stylesheet" href="/src/styles/hud.css">
 <link rel="stylesheet" href="/src/styles/details.css">
 <link rel="stylesheet" href="/src/styles/responsive.css">
+<link rel="stylesheet" href="/src/styles/celular.css">
 </head>
 <body>
-<aside id="nav">
+<header id="mbar" class="mbar m-only">
+  <button type="button" id="mFiltros" class="glass mbtn" aria-controls="filtros" aria-expanded="false">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg><span>Filtros</span><span class="mbadge" id="mBadge" hidden></span>
+  </button>
+  <span class="mfill"></span>
+  <button type="button" id="mBusca" class="glass mbtn ico" aria-label="Buscar pesquisador">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM10.6 10.6 14 14"/></svg>
+  </button>
+  <button type="button" id="mResumo" class="glass mbtn" aria-controls="sheet" aria-expanded="false">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11M4.5 11V7M8 11V3.5M11.5 11V6"/></svg><span>Resumo</span>
+  </button>
+</header>
+<div id="mback" class="mback m-only"></div>
+
+<aside id="filtros" aria-label="Filtros">
+  <div class="drawer-h m-only">
+    <b>Filtros</b>
+    <button type="button" id="drawerClose" class="xbtn" aria-label="Fechar filtros"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
   <h1>Rede de colaboração IMC/UNIFEI</h1>
   <div class="mu" id="stats"></div>
 
@@ -78,6 +99,7 @@
       <input type="range" id="ms" min="1" max="20" value="1" aria-label="Mínimo de atividades em comum">
     </div>
   </section>
+  <div class="drawer-f m-only"><button type="button" id="drawerOk" class="okbtn">Mostrar rede</button></div>
 </aside>
 
 <main>
@@ -88,7 +110,13 @@
   <div id="tip" class="glass"></div>
 </main>
 
-<aside id="side" aria-live="polite"></aside>
+<div id="sheet" class="sheet">
+  <div class="sheet-h m-only" id="sheetHandle">
+    <button type="button" class="sheet-grab" id="sheetGrab" aria-label="Expandir ou recolher o painel"></button>
+    <button type="button" id="sheetClose" class="xbtn" aria-label="Fechar painel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
