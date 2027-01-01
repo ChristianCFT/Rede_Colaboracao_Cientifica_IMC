@@ -2,7 +2,7 @@
 // Contadores seguem a lógica de busca facetada: cada lista ignora o próprio filtro e aplica os demais,
 // então um item desmarcado continua mostrando quanto ele traria de volta.
 import { $, esc, fmt } from '../../core/dom';
-import { DIM_LONG, GC, col, dimCol } from '../../core/model';
+import { CAMADA, DIM_LONG, GC, col, dimCol } from '../../core/model';
 import { emit, filters, on } from '../../core/state';
 import { getView } from '../../core/selectors';
 
@@ -52,11 +52,11 @@ export function initFacets(): void {
   });
   const upTypes = facet({
     box: 'types', master: 'typesAll', unit: 'Arestas no recorte',
-    items: Object.keys(filters.types).map((t) => ({ key: t, label: t, color: col(t.replace('IMC-', '')) })),
+    items: Object.keys(filters.types).map((t) => ({ key: t, label: t, color: col(t.replace(`${CAMADA}-`, '')) })),
     get: (k) => !!filters.types[k], set: (k, v) => { filters.types[k] = v; },
   });
   const upGrps = facet({
-    box: 'grps', master: 'grpsAll', unit: 'Pesquisadores do IMC com conexões no recorte',
+    box: 'grps', master: 'grpsAll', unit: `Pesquisadores do ${CAMADA} com conexões no recorte`,
     items: Object.keys(filters.groups).map((g) => ({ key: g, label: g, color: GC[g] ?? '#444' })),
     get: (k) => !!filters.groups[k], set: (k, v) => { filters.groups[k] = v; },
   });

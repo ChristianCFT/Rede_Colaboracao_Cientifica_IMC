@@ -4,7 +4,7 @@
 // Pesquisadores sem colaboração com o IMC: são só vértices (sem arestas). Aparecem sempre que a opção
 // "Incluir pesquisadores sem colaboração com o IMC" estiver marcada, e não entram em facetas nem
 // indicadores, que contam apenas a rede principal.
-import { CODE_DIM, CODE_YEAR, E, N, NCODES } from './model';
+import { CAMADA, CODE_DIM, CODE_YEAR, E, N, NCODES } from './model';
 import { pesoDe } from './peso';
 import { extended, filterVer, filters, fullYearRange, passesArea } from './state';
 
@@ -49,7 +49,7 @@ export interface View {
 
 const groupsOf = (i: number): string[] => {
   const n = N[i]!;
-  if (n.inst !== 'IMC') return [];
+  if (n.inst !== CAMADA) return [];
   const g: string[] = [];
   if (n.comp) g.push('Computação');
   if (n.mat) g.push('Matemática');
@@ -121,7 +121,7 @@ function filterNodes(eOn: Uint8Array): Uint8Array {
     const n = N[i]!;
     if (n.inst === 'EXT' && !filters.showExternal) nOn[i] = 0;
     else if (n.extended) nOn[i] = extended.visible ? 1 : 0;
-    else if (n.inst === 'IMC') nOn[i] = passesArea(n) ? 1 : 0;
+    else if (n.inst === CAMADA) nOn[i] = passesArea(n) ? 1 : 0;
     else nOn[i] = n.adj.some((j) => eOn[j] === 1) ? 1 : 0;
   }
   return nOn;

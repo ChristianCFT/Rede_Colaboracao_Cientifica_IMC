@@ -24,9 +24,13 @@ function pesosVisiveis(v: View): number[] {
   return out;
 }
 
+/** Posições do vetor (art, prj, ori, ban, ptt) da maior para a menor importância (α). Só muda a ordem das
+ *  linhas da tabela: o vetor continua na mesma ordem. Empates mantêm a ordem do vetor. */
+const porImportancia = (): number[] => ALFA.map((_, j) => j).sort((a, b) => (ALFA[b] ?? 0) - (ALFA[a] ?? 0));
+
 /** Explicação recolhível da fórmula, com a importância (α) e o maior valor de cada tipo na rede. */
 function comoCalcula(): string {
-  const tipos = [0, 1, 2, 4, 3]; // da maior para a menor importância
+  const tipos = porImportancia();
   const linhas = tipos.map((j) =>
     `<span>${dot(dimCol(j))}${esc(DIM_LONG[j] ?? '')}</span><b class="num">${Math.round((ALFA[j] ?? 0) * 100)}%</b><span class="mu num">${fmt(REF[j] ?? 0)}</span>`).join('');
   return `<details class="como"><summary>Como o peso é calculado</summary>

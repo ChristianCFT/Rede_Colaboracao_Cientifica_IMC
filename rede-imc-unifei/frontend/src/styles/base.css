@@ -1,15 +1,15 @@
 /* Base: variáveis do tema, reset, tipografia e utilitários globais.
    Tema claro com fundo branco, independentemente do tema do sistema.
-   --cv = fundo do canvas, --pn = barras laterais, --pn2 = campos de texto, --trk = trilhas das barras,
+   --cv = fundo do canvas, --pn = barras laterais, --pn2 = superfícies elevadas (campos de texto), --trk = trilhas das barras,
    --d0..--d4 = cores das 5 dimensões de colaboração. */
 
 :root {
   color-scheme: light;
+  --trk: #eceef2;
   --bg: #ffffff;
   --cv: #ffffff;
   --pn: #ffffff;
   --pn2: #ffffff;
-  --trk: #eceef2;
   --tx: #1d2330;
   --lab: #1d2330;
   --mu: #667085;

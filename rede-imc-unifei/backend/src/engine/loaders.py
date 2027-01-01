@@ -4,7 +4,8 @@ import json
 import networkx as nx
 import pandas as pd
 
-from src.config import COLUNAS_ATIVIDADES, FILES, RAW
+from src.config import (CAMADA, COLUNAS_ATIVIDADES, DADOS_ANONIMOS, FILES, MOSTRAR_LATTES, PASTA_DOS_CSVS,
+                        TITULO_OMITIDO)
 from src.engine.areas import classificar
 
 
@@ -16,11 +17,13 @@ def _txt(x) -> str:
 def carregar() -> dict[str, pd.DataFrame]:
     """Carrega os quatro CSVs brutos (chaves: saida, entrada, unifei, atividades)."""
     usecols = dict(atividades=COLUNAS_ATIVIDADES)
-    return {k: pd.read_csv(RAW / f, dtype=str, low_memory=False, usecols=usecols.get(k)) for k, f in FILES.items()}
+    return {k: pd.read_csv(PASTA_DOS_CSVS / f, dtype=str, low_memory=False, usecols=usecols.get(k)) for k, f in FILES.items()}
 
 
 def lattes(unifei: pd.DataFrame) -> dict[str, str]:
-    """Mapa pesquisador_id -> URL do currículo Lattes."""
+    """Mapa pesquisador_id -> URL do currículo Lattes (vazio quando MOSTRAR_LATTES está desligado)."""
+    if not MOSTRAR_LATTES:
+        return {}
     return unifei.set_index('pesquisador_id')['lattes_url'].to_dict()
 
 
@@ -31,7 +34,7 @@ def vertices(entrada: pd.DataFrame, urls: dict[str, str]) -> dict[str, dict]:
         area = _txt(r['area de trabalho'])
         no = dict(label=r['nome do pesquisador'], instituto=r['instituto'], area=area,
                   lattes=_txt(urls.get(r['pesquisador_id'])), comp=False, mat=False, grupo='')
-        if r['instituto'] == 'IMC':
+        if r['instituto'] == CAMADA:
             no.update(classificar(area))
         nos[r['pesquisador_id']] = no
     return nos
@@ -51,8 +54,18 @@ def arestas(saida: pd.DataFrame, nos: dict) -> dict[tuple[str, str], dict]:
 
 def atividades(df: pd.DataFrame) -> dict[str, dict]:
     """Indexa as atividades (artigo, projeto, orientação...) pelo ID: id -> {ano, titulo}."""
-    return {r.id_atividade: dict(ano=_txt(r.ano)[:4], titulo=_txt(r.titulo) or '(sem título)')
+    return {r.id_atividade: dict(ano=_txt(r.ano)[:4], titulo=_titulo(r.id_atividade, _txt(r.titulo)))
             for r in df.itertuples()}
+
+
+def _titulo(id_atividade: str, titulo: str) -> str:
+    """Título exibido: vazio vira '(sem título)'; nos dados anônimos o título é o próprio código e vira
+    TITULO_OMITIDO."""
+    if not titulo:
+        return '(sem título)'
+    if DADOS_ANONIMOS and titulo == id_atividade:
+        return TITULO_OMITIDO
+    return titulo
 
 
 # ---- Pesquisadores sem colaboração com o IMC ----
@@ -64,8 +77,8 @@ def sem_colaboracao(unifei: pd.DataFrame, principal: dict, saida: pd.DataFrame,
 
     O vínculo com o IMC vem do campo instituto; a colaboração, das relações de dataset_saida_IMC.
     """
-    imc = {k for k, v in principal.items() if v['instituto'] == 'IMC'}
-    imc |= set(unifei.loc[unifei['instituto'] == 'IMC', 'pesquisador_id'])
+    imc = {k for k, v in principal.items() if v['instituto'] == CAMADA}
+    imc |= set(unifei.loc[unifei['instituto'] == CAMADA, 'pesquisador_id'])
     colaboram = {b for a, b in zip(saida['id pesquisador 1'], saida['id pesquisador 2']) if a in imc}
     colaboram |= {a for a, b in zip(saida['id pesquisador 1'], saida['id pesquisador 2']) if b in imc}
     fora = unifei.dropna(subset=['pesquisador_id', 'nome', 'instituto']).drop_duplicates('pesquisador_id')

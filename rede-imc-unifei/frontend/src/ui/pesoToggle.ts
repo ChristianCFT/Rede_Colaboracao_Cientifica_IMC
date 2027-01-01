@@ -1,5 +1,5 @@
 // Interruptor "Peso da colaboração" (canto inferior esquerdo do canvas) e a legenda da espessura.
-// Desligado, a rede funciona pela contagem de atividades em comum, como sempre. Ligado, a espessura
+// Desligado, a rede funciona pela contagem de atividades em comum. Ligado, a espessura
 // das arestas e o painel da direita passam a usar o peso normalizado (0 a 1). Atalho: tecla P.
 import { $, fmtPeso } from '../core/dom';
 import { WMAX, escala, quantil } from '../core/peso';

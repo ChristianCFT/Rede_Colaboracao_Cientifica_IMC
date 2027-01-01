@@ -138,7 +138,7 @@ def resolver_membros_da_banca(item, membros, candidato, links, professor, chaves
 
 
 def eh_o_candidato(membro, candidato):
-    """O nome na lista de membros é o próprio candidato ('FRANCISCO, C. S. L' = 'Christopher ... Francisco')?"""
+    """Indica se o nome na lista de membros é o do candidato ('FRANCISCO, C. S. L' = 'Christopher ... Francisco')."""
     if not candidato:
         return False
     palavras = normalizar_sem_particulas(candidato).split()

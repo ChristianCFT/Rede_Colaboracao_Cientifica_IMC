@@ -31,7 +31,7 @@ def ler_html(caminho):
     with open(caminho, 'rb') as arquivo:
         bruto = arquivo.read()
     cabecalho = bruto[:TAMANHO_DO_CABECALHO].lower()
-    # O Lattes salva em Windows-1252; só usamos UTF-8 quando o próprio HTML diz que é.
+    # O Lattes salva em Windows-1252; UTF-8 só é usado quando o próprio HTML declara.
     if CHARSET_UTF8[0] in cabecalho or CHARSET_UTF8[1] in cabecalho:
         return bruto.decode('utf-8', errors='replace')
     return bruto.decode('cp1252', errors='replace')

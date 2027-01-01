@@ -7,6 +7,8 @@ import networkx as nx
 import numpy as np
 from scipy.spatial import cKDTree
 
+from src.config import CAMADA
+
 SC = 2000
 CENTROS = {'Computação': (-.8, 0), 'Matemática': (.8, 0), 'Ambas': (0, 0), 'Outras': (0, -.9), 'Sem área': (0, -.9)}
 
@@ -51,11 +53,11 @@ def livre(nos, G):
 
 def por_area(nos, G):
     """Posições iniciais por área do IMC (fixas) e layout para os demais."""
-    # Grupos com o mesmo centro ('Outras' e 'Sem área') dividem um só círculo: antes cada um fazia o
-    # seu, nos mesmos ângulos, e os professores dos dois grupos eram desenhados um em cima do outro.
+    # Grupos com o mesmo centro ('Outras' e 'Sem área') dividem um só círculo, para que os professores
+    # dos dois grupos não sejam desenhados um em cima do outro.
     por = {}
     for k, v in nos.items():
-        if v['instituto'] == 'IMC':
+        if v['instituto'] == CAMADA:
             por.setdefault(CENTROS[v['grupo']], []).append(k)
     ini = {}
     for (cx, cy), ids in por.items():
@@ -98,7 +100,7 @@ def _perto_do_imc(nos, pos):
     """Primeiro lugar livre (ninguém a menos de FOLGA_ISOLADO) numa espiral a partir do centro do IMC."""
     if not pos:
         return 0.0, 0.0
-    imc = [p for k, p in pos.items() if nos[k]['instituto'] == 'IMC'] or list(pos.values())
+    imc = [p for k, p in pos.items() if nos[k]['instituto'] == CAMADA] or list(pos.values())
     cx, cy = np.median(np.array(imc), axis=0)
     arvore = cKDTree(np.array(list(pos.values())))
     for n in itertools.count():

@@ -118,3 +118,38 @@ PREFIXO_DO_TITULO = 40
 MIN_PALAVRAS_TITULO_IDENTICO = 3
 # Título só parecido precisa de pelo menos 4 palavras.
 MIN_PALAVRAS_TITULO_SEMELHANTE = 4
+
+# ---------------------------------------------------------------- anonimização (revisão às cegas)
+# Chave da anonimização. Ligada (True): depois de gravar os 4 CSVs normais, a mineração grava
+# também uma cópia anônima deles em PASTA_ANONIMA. Desligada (False): só os 4 CSVs normais.
+ANONIMIZAR = False
+PASTA_ANONIMA = RAIZ.parent / 'data' / 'anonimo'
+# O mapa real -> código tem os ids e nomes reais: fica fora do repositório e nunca é enviado.
+PASTA_DO_MAPA = Path.home() / 'mapa_anonimizacao_IMC'
+
+# A sigla dos externos ('EXT') não identifica ninguém: fica igual. A camada (IMC) vira
+# CODIGO_DA_CAMADA, e as outras siglas de SIGLA_POR_PASTA viram INST-01, INST-02... na ordem
+# alfabética. O recorte_2016 e o Algoritmo_Final_2016 da cópia anônima comparam com 'INST-00'.
+SIGLA_EXTERNO = 'EXT'
+INSTITUTOS_MANTIDOS = {SIGLA_EXTERNO}
+PREFIXO_INSTITUTO = 'INST-'
+CODIGO_DA_CAMADA = f'{PREFIXO_INSTITUTO}00'
+# Ids viram P00001, P00002... na mesma ordem alfabética dos ids originais.
+PREFIXO_PESQUISADOR = 'P'
+# Nome-código de cada pesquisador: 'Docente INST-00 017', 'Docente INST-03 012', 'Externo 00042'.
+NOME_DOCENTE = 'Docente {} {:03d}'
+NOME_EXTERNO = 'Externo {:05d}'
+# Link neutro no lugar do Lattes (example.org é um domínio reservado para exemplos).
+URL_NEUTRA = 'https://example.org/pesquisador/{}'
+# Textos que identificam alguém viram um código por coluna; o mesmo texto ganha o mesmo código.
+# O título não está aqui: ele vira o próprio código da atividade ('ART-000123').
+PREFIXO_DO_TEXTO = {
+    'ciape': 'SIAPE-',
+    'doi': 'DOI-',
+    'numero_registro': 'REG-',
+    'aluno_ou_candidato': 'ALU-',
+    'nomes_nao_resolvidos': 'NR-',
+    'chave_deduplicacao': 'CHV-',
+}
+# Palavras que não podem sobrar nos CSVs anônimos (comparadas sem acento e em maiúsculas).
+PALAVRAS_PROIBIDAS = {'UNIFEI', 'ITAJUBA'}

@@ -6,7 +6,7 @@
 //  - 'view'      só a aparência mudou (hover, câmera, cores, rótulos) → redesenha o canvas
 //  - 'peso'      o modo peso foi ligado ou desligado → redesenha o canvas, os painéis e a legenda
 import type { ColorMode, GNode, LayoutMode } from './types';
-import { E, YMAX, YMIN } from './model';
+import { CAMADA, E, YMAX, YMIN } from './model';
 
 /** Câmera: tamanho da área do canvas e transformação mundo → tela (x·k + tx). */
 export const camera = { W: 0, H: 0, dpr: window.devicePixelRatio || 1, k: 0.3, tx: 0, ty: 0 };
@@ -35,7 +35,7 @@ export const display = {
   labelsImc: true,
   physics: true,
   /** Modo peso: espessura das arestas e painéis pelo peso normalizado da colaboração (0 a 1).
-   *  Desligado, tudo funciona pela contagem de atividades em comum, como antes. */
+   *  Desligado, tudo funciona pela contagem de atividades em comum. */
   peso: false,
 };
 
@@ -48,12 +48,12 @@ export function setPeso(ligado: boolean): void {
 /** Pesquisadores sem colaboração com o IMC (só vértices, em anel ao redor da rede principal). */
 export const extended = { visible: false };
 
-/** Pesquisador do IMC passa no filtro de área? (pesquisadores de fora do IMC sempre passam). */
+/** Filtro de área para pesquisadores do IMC (pesquisadores de fora do IMC sempre passam). */
 export const passesArea = (n: GNode): boolean =>
-  n.inst !== 'IMC' || (n.comp && !!filters.groups['Computação']) || (n.mat && !!filters.groups['Matemática']) ||
+  n.inst !== CAMADA || (n.comp && !!filters.groups['Computação']) || (n.mat && !!filters.groups['Matemática']) ||
   (!n.comp && !n.mat && !!filters.groups['Outras']);
 
-/** A janela temporal cobre todo o período? (atividades sem ano só contam nesse caso). */
+/** Indica se a janela temporal cobre todo o período (atividades sem ano só contam nesse caso). */
 export const fullYearRange = (): boolean => filters.yearFrom <= YMIN && filters.yearTo >= YMAX;
 
 // ---- Barramento ----

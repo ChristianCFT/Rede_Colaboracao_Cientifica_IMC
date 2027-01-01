@@ -25,7 +25,7 @@ const TOQUE_DUPLO_MS = 320, TOQUE_DUPLO_PX = 30;
 /** O último ponteiro que apertou o canvas foi dedo ou caneta (alvos maiores, sem hover). */
 let dedo = false;
 
-/** O evento veio de toque? (o contextmenu do toque longo é PointerEvent no Chrome; no Firefox, não) */
+/** Indica se o evento veio de toque (o contextmenu do toque longo é PointerEvent no Chrome; no Firefox, não). */
 const veioDoToque = (e: MouseEvent): boolean =>
   typeof PointerEvent !== 'undefined' && e instanceof PointerEvent ? e.pointerType === 'touch' || e.pointerType === 'pen' : dedo;
 

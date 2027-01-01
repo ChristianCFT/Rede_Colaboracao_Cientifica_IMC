@@ -69,7 +69,7 @@ def acrescentar_parceiros(pares, pessoa, pessoas, atividade):
 
 
 def colaboracao_valida(atividade, pessoa, parceiro):
-    """A atividade conta como colaboração entre os dois? Orientação e banca dependem do papel."""
+    """Indica se a atividade conta como colaboração entre os dois. Orientação e banca dependem do papel."""
     papeis_pessoa = atividade['participantes'][pessoa]['papeis']
     papeis_parceiro = atividade['participantes'][parceiro]['papeis']
     if atividade['dim'] == 'ORI':

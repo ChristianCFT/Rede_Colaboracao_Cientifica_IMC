@@ -127,14 +127,13 @@
     display: none;
   }
 
-  /* ---- HUD: logo abaixo da barra, uma coluna por indicador, todas da mesma largura ---- */
+  /* ---- HUD: logo abaixo da barra, 4 colunas (2 × 2 em telas bem estreitas) ---- */
   .hud {
     top: calc(env(safe-area-inset-top) + 56px);
     width: calc(100% - 16px);
     max-width: 560px;
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: 6px 0;
     white-space: normal;
   }
@@ -418,8 +417,17 @@
   }
 }
 
-/* Telas bem estreitas: os 3 indicadores continuam numa linha, com rótulo menor, e o botão "Resumo" só com ícone */
+/* Telas bem estreitas: HUD em 2 × 2 e botão "Resumo" só com ícone */
 @media (max-width: 420px) {
+  .hud {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 6px;
+  }
+
+  .kpi:nth-child(3) {
+    border-left: 0;
+  }
+
   .kpi {
     gap: 0;
   }
@@ -448,11 +456,16 @@
   }
 
   .hud {
+    grid-template-columns: repeat(4, 1fr);
     top: calc(env(safe-area-inset-top) + 8px);
     left: calc(env(safe-area-inset-left) + 130px);
     right: calc(env(safe-area-inset-right) + 170px);
     width: auto;
     margin: 0;
+  }
+
+  .kpi:nth-child(3) {
+    border-left: 1px solid var(--glass-bd);
   }
 
   .kv {

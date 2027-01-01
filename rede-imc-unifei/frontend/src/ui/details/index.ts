@@ -8,12 +8,12 @@ import { edgePesoView, nodePesoView, summaryPesoView } from './pesoView';
 import { summaryView } from './summaryView';
 
 /** Conteúdo do painel: modo peso (pesoView) ou modo contagem (vetor de características). */
-function conteudo(render: () => void): string {
+function conteudo(): string {
   if (display.peso) {
     return selection.node >= 0 ? nodePesoView(selection.node)
       : selection.edge >= 0 ? edgePesoView(selection.edge) : summaryPesoView();
   }
-  return selection.node >= 0 ? nodeView(selection.node, render)
+  return selection.node >= 0 ? nodeView(selection.node)
     : selection.edge >= 0 ? edgeView(selection.edge) : summaryView();
 }
 
@@ -24,7 +24,7 @@ export function initDetails(): void {
     const changed = selection.node !== lastSel || selection.edge !== lastE;
     lastSel = selection.node; lastE = selection.edge;
     const keep = side.scrollTop;
-    side.innerHTML = conteudo(render);
+    side.innerHTML = conteudo();
     side.scrollTop = changed ? 0 : keep;
     side.querySelectorAll<HTMLElement>('[data-e]').forEach((d) => {
       d.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); pickEdge(Number(d.dataset['e'])); });

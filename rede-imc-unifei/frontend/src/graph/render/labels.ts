@@ -10,7 +10,7 @@
 // Posicionamento: guloso por prioridade com detecção de colisão de bounding boxes (grade espacial).
 // Cada rótulo tenta 4 posições (direita, esquerda, acima, abaixo do nó); se todas colidem ele é
 // omitido — exceto os "forçados" (hover/seleção).
-import { E, N } from '../../core/model';
+import { CAMADA, E, N } from '../../core/model';
 import { display, selection } from '../../core/state';
 import type { GNode } from '../../core/types';
 import { sx, sy } from '../interaction/camera';
@@ -21,8 +21,8 @@ interface Placed { x: number; y: number; h: number; text: string; strong: boolea
 
 const FONT = '11px system-ui,-apple-system,"Segoe UI",sans-serif';
 const FONT_STRONG = '600 12px system-ui,-apple-system,"Segoe UI",sans-serif';
-/** O pesquisador pode ter o nome desenhado? (é do IMC e o controle está marcado) */
-const labelEnabled = (n: GNode): boolean => n.inst === 'IMC' && display.labelsImc;
+/** Indica se o nome do pesquisador pode ser desenhado (é do IMC e o controle está marcado). */
+const labelEnabled = (n: GNode): boolean => n.inst === CAMADA && display.labelsImc;
 
 function candidates(f: Frame): Candidate[] {
   const { view, focus } = f;

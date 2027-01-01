@@ -1,5 +1,5 @@
 // Nós: círculos de tamanho fixo, coloridos por instituto ou área do IMC.
-import { GC, N, col } from '../../core/model';
+import { CAMADA, GC, N, col } from '../../core/model';
 import { camera, display, selection } from '../../core/state';
 import type { GNode } from '../../core/types';
 import { sx, sy } from '../interaction/camera';
@@ -8,11 +8,11 @@ import type { Frame } from './frame';
 /** Raio de todos os nós, em pixels, com zoom 1:1. */
 export const NODE_RADIUS = 5;
 
-/** Raio na tela: acompanha o zoom de forma suave (o mesmo fator do projeto original). */
+/** Raio na tela: acompanha o zoom de forma suave. */
 export const nodeRadius = (): number => NODE_RADIUS * Math.min(2, Math.max(0.7, Math.sqrt(camera.k * 2)));
 
 const nodeColor = (n: GNode): string =>
-  (display.colorMode === 'area' && n.inst === 'IMC' ? GC[n.grp] ?? '#444' : col(n.inst));
+  (display.colorMode === 'area' && n.inst === CAMADA ? GC[n.grp] ?? '#444' : col(n.inst));
 
 /** Desenha os nós apagados primeiro e os do destaque por cima. */
 export function drawNodes(f: Frame): void {

@@ -6,6 +6,10 @@ canvas {
   display: block;
   cursor: grab;
   touch-action: none;
+  /* Segurar o dedo no grafo não abre a lupa nem o menu do iPhone (o do Android é barrado no mouse.ts) */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Vidro fosco usado pelo HUD, pelos controles da câmera e pelo tooltip */
@@ -140,6 +144,11 @@ canvas {
 
 .peso-ctl.ligado .chave svg {
   color: var(--ac);
+}
+
+/* Rótulo curto do interruptor: só no celular (celular.css) */
+.peso-ctl .pl-s {
+  display: none;
 }
 
 /* Legenda: só aparece com o peso ligado */

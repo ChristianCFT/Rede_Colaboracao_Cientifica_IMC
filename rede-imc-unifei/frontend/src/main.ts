@@ -1,12 +1,12 @@
-// Ponto de entrada: carrega o grafo da API (com loading/erro) e inicializa os módulos.
+// Ponto de entrada: lê o grafo.json (com loading/erro) e inicializa os módulos.
 //
-//   api/        comunicação com o backend e contratos (DTOs)
-//   core/       dados originais (model), estado + eventos (state), recorte filtrado (selectors)
+//   core/       leitura do grafo.json (dados), modelo, estado + eventos (state), recorte filtrado (selectors)
 //   graph/      canvas: render/ (cena, arestas, nós, rótulos), interaction/ (câmera, mouse, seleção), física
-//   ui/         sidebar/ (filtros e controles), details/ (painel direito), HUD e controles da câmera
+//   ui/         sidebar/ (filtros e controles), details/ (painel direito), HUD, controles da câmera e
+//               celular/ (barra do topo, gaveta de filtros e painel inferior no celular)
 //   styles/     CSS por responsabilidade (carregado pelo index.html)
-import { api, ApiError } from './api/api';
-import { initModel } from './core/model';
+import { carregarGrafo } from './core/dados';
+import { CAMADA, initModel } from './core/model';
 import { initState } from './core/state';
 import { fitView } from './graph/interaction/camera';
 import { initMouse } from './graph/interaction/mouse';
@@ -29,13 +29,14 @@ function setBoot(html: string, retry = false): void {
 }
 
 async function start(): Promise<void> {
-  setBoot('<b>Carregando a rede de colaboração…</b><p class="mu">Na primeira requisição o backend calcula os layouts.</p>');
+  setBoot('<b>Carregando a rede de colaboração…</b><p class="mu">Preparando a visualização.</p>');
   try {
-    initModel(await api.graph());
+    initModel(await carregarGrafo());
   } catch (e) {
-    setBoot(`<b>Não foi possível carregar o grafo.</b><p class="mu">${e instanceof ApiError ? e.message : 'Erro inesperado.'}</p>`, true);
+    setBoot(`<b>Não foi possível carregar o grafo.</b><p class="mu">${e instanceof Error ? e.message : 'Erro inesperado.'}</p>`, true);
     return;
   }
+  preencherCamada();
   initState();
   initRender();
   initSidebar();
@@ -50,4 +51,9 @@ async function start(): Promise<void> {
   fitView(0);
   initPhysics();
 }
+/** Escreve a sigla do instituto central (vinda do grafo.json) nos textos fixos do index.html marcados com data-camada. */
+function preencherCamada(): void {
+  document.querySelectorAll<HTMLElement>('[data-camada]').forEach((el) => { el.textContent = CAMADA; });
+}
+
 void start();

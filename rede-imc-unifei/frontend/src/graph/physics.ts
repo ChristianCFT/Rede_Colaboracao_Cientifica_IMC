@@ -1,9 +1,9 @@
-// Física leve (d3-force) sobre o layout pré-calculado pelo backend.
+// Física leve (d3-force) sobre o layout pré-calculado pelo gerar_grafo.py (vem no grafo.json).
 // Cada nó é atraído para a sua posição de repouso (ax, ay); colisão afasta nós sobrepostos e as
 // arestas mantêm o comprimento original. Resultado: o desenho do NetworkX é preservado, o miolo
 // fica menos encavalado e os nós podem ser arrastados. Pausar congela tudo onde está.
 // Os pesquisadores sem colaboração com o IMC participam da mesma simulação: ficam ancorados no anel
-// calculado pelo backend e não têm arestas, então ligá-los ou desligá-los não desloca a rede principal.
+// calculado pelo gerar_grafo.py e não têm arestas, então ligá-los ou desligá-los não desloca a rede principal.
 import { forceCollide, forceLink, forceSimulation, forceX, forceY } from 'd3-force';
 import type { ForceX, ForceY, Simulation, SimulationLinkDatum } from 'd3-force';
 import { E, N } from '../core/model';

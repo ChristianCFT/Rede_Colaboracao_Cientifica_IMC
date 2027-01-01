@@ -105,8 +105,8 @@ def encontrar_suspeitos(professores, externos, trocas, suspeitos):
     for identificador, externo in externos.items():
         if identificador in trocas or identificador in suspeitos:
             continue
-        # Cada variante do nome é normalizada uma vez só (antes era uma vez por professor:
-        # era o maior gasto de tempo no cProfile).
+        # Cada variante do nome é normalizada uma única vez, e não uma vez por professor,
+        # porque a normalização é a parte mais cara desta busca.
         variantes = []
         for nome in externo['nomes']:
             variantes.append((nome, normalizar_sem_particulas(forma_natural(nome)).split()))
@@ -360,7 +360,7 @@ def nomes_mais_longos(nomes, coautores):
 
 
 def mesma_pessoa(curto, longo, coautores):
-    """Têm coautores em comum e nunca aparecem juntos no mesmo item (aí seriam duas pessoas)?"""
+    """Indica se há coautores em comum sem que os dois apareçam no mesmo item (aí seriam duas pessoas)."""
     do_curto, do_longo = coautores.get(curto, set()), coautores.get(longo, set())
     if longo in do_curto:
         return False

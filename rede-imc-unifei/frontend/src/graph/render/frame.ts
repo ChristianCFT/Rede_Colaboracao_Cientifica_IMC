@@ -9,7 +9,7 @@ import type { GEdge } from '../../core/types';
 export interface Theme { tx: string; bg: string }
 
 export interface Focus {
-  /** Há algo em destaque? */
+  /** Indica se há algo em destaque. */
   active: boolean;
   /** O destaque vem do hover (e não da seleção). */
   hover: boolean;

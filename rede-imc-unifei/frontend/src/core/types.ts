@@ -4,7 +4,7 @@ export type Pt = [number, number];
 
 export interface GNode {
   i: number; id: string; name: string; inst: string; area: string; lat: string;
-  /** Nº de parceiros no universo do pesquisador (grau vindo do backend). */
+  /** Nº de parceiros no universo do pesquisador (grau vindo do grafo.json). */
   deg: number;
   grp: string; comp: boolean; mat: boolean;
   /** true = pesquisador sem colaboração com o IMC (só vértice, sem relações); false = rede principal. */
@@ -21,7 +21,7 @@ export interface GNode {
 
 export interface GEdge {
   i: number; a: number; b: number; tipo: string; vc: number[]; sum: number;
-  /** Peso normalizado da relação inteira (0 a 1), vindo do backend. */
+  /** Peso normalizado da relação inteira (0 a 1), vindo do grafo.json. */
   w: number;
   /** Atividades da relação por dimensão, como índices inteiros (para filtrar rápido). */
   cd: number[][];

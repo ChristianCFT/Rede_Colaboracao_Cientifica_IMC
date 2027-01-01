@@ -101,7 +101,7 @@ export function centerOn(i: number): void {
   if (n) centralizarPonto(n.x, n.y);
 }
 
-/** O ponto do mundo aparece na área livre (fora da barra do topo e do painel inferior)? */
+/** Indica se o ponto do mundo aparece na área livre (fora da barra do topo e do painel inferior). */
 function pontoVisivel(p: { x: number; y: number }, m: Margens): boolean {
   const x = sx(p.x), y = sy(p.y);
   return y >= m.topo + FOLGA_VISIVEL_Y && y <= camera.H - m.base - FOLGA_VISIVEL_Y

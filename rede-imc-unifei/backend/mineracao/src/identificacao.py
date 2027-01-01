@@ -175,7 +175,7 @@ def classificar_desconhecido(texto, indice, exigir_lattes):
 
 
 def eh_instituicao(texto):
-    """O texto lido como nome é uma instituição ou um endereço ('UNIVERSIDADE FEDERAL DE ...')?"""
+    """Indica se o texto lido como nome é uma instituição ou um endereço ('UNIVERSIDADE FEDERAL DE ...')."""
     return bool(set(normalizar(texto).split()) & PALAVRAS_DE_INSTITUICAO)
 
 
@@ -211,7 +211,7 @@ def chave_citacao(citacao):
 
 
 def citacao_especifica(citacao):
-    """A citação identifica alguém? 'SILVA, J.' é genérica; 'SILVA, J. C.' não."""
+    """Indica se a citação identifica alguém: 'SILVA, J.' é genérica; 'SILVA, J. C.' não."""
     prenomes = citacao.split(',', 1)[1] if ',' in citacao else citacao
     palavras = []
     for palavra in normalizar(prenomes).split():
@@ -223,7 +223,7 @@ def citacao_especifica(citacao):
 
 
 def esta_abreviado(nome):
-    """O nome tem alguma inicial solta ('J' ou 'J.')? Abreviação nunca vira identidade sozinha."""
+    """Indica se o nome tem inicial solta ('J' ou 'J.'). Abreviação nunca vira identidade sozinha."""
     for palavra in normalizar(forma_natural(nome)).split():
         if palavra not in PARTICULAS and len(palavra) == 1:
             return True

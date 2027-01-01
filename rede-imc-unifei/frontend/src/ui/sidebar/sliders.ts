@@ -5,8 +5,9 @@ import { YMAX, YMIN } from '../../core/model';
 import { emitSoon, filters, on } from '../../core/state';
 import { getView } from '../../core/selectors';
 
-const THUMB = 16;
-const pos = (p: number): string => `calc(${p} * (100% - ${THUMB}px) + ${THUMB / 2}px)`;
+/** Diâmetro da alça em px: vem da variável CSS --thumb (16 no mouse, maior em telas de toque). */
+const thumb = (el: Element): number => Number.parseFloat(getComputedStyle(el).getPropertyValue('--thumb')) || 16;
+const pos = (p: number): string => `calc(${p} * (100% - var(--thumb)) + var(--thumb) / 2)`;
 const frac = (v: number, lo: number, hi: number): number => (hi > lo ? (v - lo) / (hi - lo) : 0);
 
 /** Envolve um input range existente com trilha e preenchimento (slider simples). */
@@ -38,7 +39,7 @@ export function initTimeWindow(): void {
     $('y0v').textContent = String(filters.yearFrom); $('y1v').textContent = String(filters.yearTo);
     const p0 = frac(filters.yearFrom, YMIN, YMAX), p1 = frac(filters.yearTo, YMIN, YMAX);
     fill.style.left = pos(p0);
-    fill.style.width = `calc(${p1 - p0} * (100% - ${THUMB}px))`;
+    fill.style.width = `calc(${p1 - p0} * (100% - var(--thumb)))`;
     // Com as duas alças no mesmo ano, a que pode se mover fica por cima.
     a.style.zIndex = filters.yearFrom === filters.yearTo && filters.yearFrom > (YMIN + YMAX) / 2 ? '3' : '';
     a.setAttribute('aria-valuetext', `de ${filters.yearFrom}`); b.setAttribute('aria-valuetext', `até ${filters.yearTo}`);
@@ -49,7 +50,8 @@ export function initTimeWindow(): void {
   box.addEventListener('pointerdown', (e) => {
     if (e.target === a || e.target === b) return;
     const r = box.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (e.clientX - r.left - THUMB / 2) / (r.width - THUMB)));
+    const t = thumb(box);
+    const p = Math.max(0, Math.min(1, (e.clientX - r.left - t / 2) / (r.width - t)));
     const y = Math.round(YMIN + p * (YMAX - YMIN));
     if (Math.abs(y - filters.yearFrom) <= Math.abs(y - filters.yearTo)) filters.yearFrom = Math.min(y, filters.yearTo);
     else filters.yearTo = Math.max(y, filters.yearFrom);

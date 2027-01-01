@@ -26,7 +26,7 @@ def semelhanca_ou_vazio(a, b):
 
 
 def dois_diferentes(a, b, campo):
-    """Os dois itens têm o campo preenchido e com valores diferentes (ex.: dois DOIs)?"""
+    """Indica se os dois itens têm o campo preenchido com valores diferentes (ex.: dois DOIs)."""
     return bool(a[campo] and b[campo] and a[campo] != b[campo])
 
 
@@ -36,12 +36,12 @@ def ids_participantes(item):
 
 
 def ligados(a, b):
-    """O dono de um dos registros aparece identificado no outro?"""
+    """Indica se o dono de um dos registros aparece identificado no outro."""
     return a['dono'] in ids_participantes(b) or b['dono'] in ids_participantes(a)
 
 
 def evidencia_de_participantes(a, b):
-    """Ligados, ou um participante identificado em comum, ou o mesmo nome lido nos dois?"""
+    """Indica se há ligação: participante identificado em comum ou o mesmo nome lido nos dois."""
     if ligados(a, b) or ids_participantes(a) & ids_participantes(b):
         return True
     return bool(nomes_normalizados(a) & nomes_normalizados(b))

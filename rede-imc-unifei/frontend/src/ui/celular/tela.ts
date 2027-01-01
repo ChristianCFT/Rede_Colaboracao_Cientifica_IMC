@@ -6,7 +6,7 @@ import { $ } from '../../core/dom';
 /** Fração da tela do painel em meia altura, caso o CSS não informe (mesmo valor do celular.css). */
 const METADE_PADRAO = 0.46;
 
-/** O layout de celular está ativo? (a barra do topo só aparece nele) */
+/** Indica se o layout de celular está ativo (a barra do topo só aparece nele). */
 export const modoCelular = (): boolean => getComputedStyle($('mbar')).display !== 'none';
 
 /** Altura visível da tela em px (descontando o teclado virtual, quando aberto). */

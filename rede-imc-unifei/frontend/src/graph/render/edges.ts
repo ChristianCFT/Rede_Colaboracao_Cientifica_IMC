@@ -2,7 +2,7 @@
 // Modo contagem: espessura leve pelas atividades em comum no recorte, todas com a mesma opacidade.
 // Modo peso: a força da relação (peso ÷ maior peso da rede) define a espessura e a opacidade ao mesmo
 // tempo; as relações fracas ficam finas e claras, as fortes grossas e quase sólidas, desenhadas por cima.
-import { E, GC, N, col } from '../../core/model';
+import { CAMADA, E, GC, N, col } from '../../core/model';
 import { escala } from '../../core/peso';
 import type { View } from '../../core/selectors';
 import { camera, display } from '../../core/state';
@@ -14,7 +14,7 @@ import type { Frame } from './frame';
 // Modo contagem.
 const OPACIDADE_CONTAGEM = 0.28;
 
-// Modo peso: contraste entre relações fracas e fortes (intermediário: nem suave, nem forte).
+// Modo peso: contraste entre relações fracas e fortes.
 const ESPESSURA_MIN = 0.6;    // px da relação mais fraca, com zoom 1:1
 const ESPESSURA_MAX = 7;      // px da relação mais forte da rede
 const OPACIDADE_MIN = 0.14;   // relação mais fraca: bem clara
@@ -28,10 +28,10 @@ const OPACIDADE_FORA_DO_FOCO = 0.04;
 function edgeColor(e: GEdge): string {
   const a = N[e.a]!, b = N[e.b]!;
   if (display.colorMode === 'area') {
-    if (a.inst === 'IMC' && b.inst === 'IMC') return a.grp === b.grp ? GC[a.grp] ?? '#444' : GC['cross'] ?? '#444';
-    return GC[(a.inst === 'IMC' ? a : b).grp] ?? '#444';
+    if (a.inst === CAMADA && b.inst === CAMADA) return a.grp === b.grp ? GC[a.grp] ?? '#444' : GC['cross'] ?? '#444';
+    return GC[(a.inst === CAMADA ? a : b).grp] ?? '#444';
   }
-  return col((a.inst === 'IMC' ? b : a).inst);
+  return col((a.inst === CAMADA ? b : a).inst);
 }
 
 /** Modo contagem: de 0,5 a 6 px pelo log das atividades em comum no recorte. */

@@ -9,7 +9,7 @@ import { alternarResumo } from './painel';
 /** Atualiza o número no botão Filtros e o texto "Ver N pesquisadores" do rodapé da gaveta. */
 export function pintarContagens(): void {
   const visiveis = getView().stats.nodes;
-  $('drawerOk').textContent = `Mostrar ${fmt(visiveis)} ${visiveis === 1 ? 'pesquisador' : 'pesquisadores'}`;
+  $('drawerOk').textContent = `Ver ${fmt(visiveis)} ${visiveis === 1 ? 'pesquisador' : 'pesquisadores'}`;
   const ativos = active().length;
   const selo = $('mBadge');
   selo.hidden = ativos === 0;

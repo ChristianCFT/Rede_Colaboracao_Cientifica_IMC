@@ -2,7 +2,7 @@
 // A rede principal ocupa o início de N; os pesquisadores sem colaboração com o IMC vêm depois,
 // marcados com `extended`, para reaproveitar renderização, física e interação sem duplicá-las.
 // Eles são só vértices: E contém apenas as relações da rede principal.
-import type { GraphDTO, NodeDTO } from '../api/api';
+import type { GraphDTO, NodeDTO } from './dados';
 import { initPeso } from './peso';
 import type { GEdge, GNode, Pt } from './types';
 
@@ -11,10 +11,12 @@ export let E: GEdge[] = [];
 /** Atividades por código: [ano, título]. */
 export let A: Record<string, [string, string]> = {};
 let PAL: Record<string, string> = {};
+/** Sigla do instituto central da rede, vinda do grafo.json. */
+export let CAMADA = '';
 export let GC: Record<string, string> = {};
-/** Nomes curtos das 5 dimensões, vindos da API (ex.: "Artigos"). */
+/** Nomes curtos das 5 dimensões, vindos do grafo.json (ex.: "Artigos"). */
 export let DIMN: string[] = [];
-export let IX = new Map<string, number>();
+let IX = new Map<string, number>();
 /** Tamanho da rede principal (denominadores do HUD e do resumo). */
 export let MAIN_NODES = 0;
 export let MAIN_EDGES = 0;
@@ -25,7 +27,7 @@ export const col = (inst: string): string => PAL[inst] ?? '#444';
 
 /** Nomes por extenso usados nos filtros e no painel (mesma ordem de DIMN: art, prj, ori, ban, ptt). */
 export const DIM_LONG = ['Artigos científicos', 'Projetos de pesquisa', 'Orientações', 'Bancas', 'Produção técnico-tecnológica'];
-/** Cor de cada dimensão: variável CSS (troca sozinha entre tema claro e escuro). */
+/** Cor de cada dimensão: variável CSS (--d0 a --d4 no base.css). */
 export const dimCol = (j: number): string => `var(--d${j})`;
 
 // ---- Índice inteiro das atividades (acelera filtros por dimensão e por ano) ----
@@ -53,7 +55,7 @@ const toNode = (n: NodeDTO, i: number, extended: boolean): GNode => ({
 });
 
 export function initModel(g: GraphDTO): void {
-  PAL = g.paleta; GC = g.cores_grupo; DIMN = g.dimensoes;
+  PAL = g.paleta; GC = g.cores_grupo; DIMN = g.dimensoes; CAMADA = g.camada;
   A = Object.fromEntries(Object.entries(g.atividades).map(([id, a]) => [id, [a.ano, a.titulo] as [string, string]]));
   const extra = g.sem_colaboracao;
   N = [...g.nodes.map((n, i) => toNode(n, i, false)),

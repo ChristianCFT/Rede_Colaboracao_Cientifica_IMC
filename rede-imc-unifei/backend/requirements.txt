@@ -1,11 +1,13 @@
-fastapi>=0.110
-uvicorn[standard]>=0.29
-pydantic>=2.6
-pandas>=2.0
-networkx>=3.2
-numpy
-scipy
+# gerador do grafo (gerar_grafo.py)
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+networkx==3.7
+python-dateutil==4.0.0
+tzdata==2026.6
 
 # mineração (mineracao/main.py)
-beautifulsoup4>=4.12,<5
-lxml>=4.9
+beautifulsoup4==4.15.0
+soupsieve==4.1.4
+typing_extensions==4.16.0
+lxml==6.2.1
